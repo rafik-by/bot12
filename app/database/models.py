@@ -31,3 +31,8 @@ class Item(Base):
     description: Mapped[str] = mapped_column(String(120))
     price: Mapped[int] = mapped_column()
     category: Mapped[int] = mapped_column(ForeignKey('categories.id'))
+
+
+async def async_main():
+    async with engine.begin() as conn:
+        await conn.run_sync(Base.metadata.create_all)
