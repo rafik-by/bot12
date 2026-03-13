@@ -5,7 +5,8 @@ from aiogram.fsm.state import State,StatesGroup
 from aiogram.fsm.context import FSMContext
 
 
-import app.keyboards as kb;
+import app.keyboards as kb
+import app.database.requests as rq
 
 router = Router()
 
@@ -16,6 +17,12 @@ class Register(StatesGroup):
 
 
 @router.message(CommandStart())
+async def cmd_start(message:Message):
+    await rq.set_user(message.from_user.id)
+    await message.answer("Привет, User")
+
+
+@router.message(F.text == "start")
 async def cmd_start(message:Message):
     await message.answer("Дарова", reply_markup=kb.main)
     await message.reply("Ровный?")
